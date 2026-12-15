@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track student income, expenses, and your remaining balance.">
+  <title>Student Budget Tracker</title>
+  <link rel="icon" href="images/wallet.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/tracker.css">
+  <script type="module" src="scripts/tracker.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header>
+    <div class="wrap header">
+      <a class="brand" href="./"><img src="images/wallet.svg" width="44" height="44" alt="">Student Budget Tracker</a>
+      <nav aria-label="Main navigation">
+        <a href="./" aria-current="page">Tracker</a>
+        <a href="tips.html">Budgeting tips</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="intro">
+      <div>
+        <h1>Track your student budget</h1>
+        <p>Log paychecks and costs like rent, groceries, and textbooks. Your balance shows how much of your recorded income you have left after expenses.</p>
+        <p class="muted">Entries are saved in this browser. Use the filter to review income or expenses separately.</p>
+      </div>
+      <img src="images/budget-summary.svg" width="480" height="180" alt="Illustration of income, expenses, and balance">
+    </section>
+    <dl class="totals">
+      <div><dt>Income</dt><dd id="income">$0.00</dd></div>
+      <div><dt>Expenses</dt><dd id="expenses">$0.00</dd></div>
+      <div class="balance"><dt>Balance</dt><dd id="balance">$0.00</dd></div>
+    </dl>
+    <div class="workspace">
+      <section class="panel">
+        <h2>Add a transaction</h2>
+        <noscript><p>Enable JavaScript to add and review transactions.</p></noscript>
+        <form id="transaction-form">
+          <label for="description">Description</label>
+          <input id="description" name="description" type="text" maxlength="80" placeholder="e.g. Groceries" required>
+          <label for="amount">Amount in dollars</label>
+          <input id="amount" name="amount" type="number" inputmode="decimal" min="0.01" max="999999.99" step="0.01" placeholder="0.00" required>
+          <div class="fields">
+            <div>
+              <label for="type">Type</label>
+              <select id="type" name="type"><option value="expense">Expense</option><option value="income">Income</option></select>
+            </div>
+            <div>
+              <label for="category">Category</label>
+              <select id="category" name="category" required><option value="">Select a category</option></select>
+            </div>
+          </div>
+          <button type="submit">Save transaction</button>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Transactions</h2>
+        <label for="filter">Filter by type</label>
+        <select id="filter"><option value="all">All transactions</option><option value="income">Income</option><option value="expense">Expenses</option></select>
+        <p id="status" role="status"></p>
+        <p id="empty">No transactions yet. Add one using the form.</p>
+        <ul id="transactions"></ul>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">Amram Avegnon · WDD 131</footer>
+</body>
+</html>

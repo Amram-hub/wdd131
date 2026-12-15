@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Budget Tracker | WDD 131 App Plan</title>
+<link rel="icon" href="images/wallet.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles/site-plan.css">
+</head>
+<body>
+<header><div class="wrap brand"><img src="images/wallet.svg" width="56" height="56" alt="Wallet logo"><div><p>WDD 131 Final Project Plan · Amram Avegnon</p><h1>Student Budget Tracker</h1></div></div></header>
+<main>
+<section><h2>Purpose and audience</h2><p>Student Budget Tracker helps college students log income and expenses and see how much money they have left for everyday costs. It is designed for BYU–Idaho students who are learning to manage paychecks and expenses such as rent, groceries, and textbooks.</p><img class="illustration" src="images/budget-summary.svg" width="480" height="180" alt="Budget illustration with bars labeled Income, Expenses, and Balance"></section>
+<section><h2>Dynamic elements</h2><p>JavaScript will select the transaction form, type filter, summary totals, and transaction list from the DOM. Event listeners will respond to form submissions, filter changes, and Delete button clicks. Each transaction will be an object with an ID, description, amount in cents, type, and category. An array will hold the transactions.</p><p>The <code>loadTransactions</code> and <code>saveTransactions</code> functions will read and write the array using <code>localStorage</code>, so students can refresh and keep their entries in the same browser. The <code>updateTotals</code> function will use <code>reduce</code> to add income and expenses. The <code>renderTransactions</code> function will use <code>filter</code> to show the selected type and <code>forEach</code> to add matching entries to the page. The summary will show totals across all entries, and the list will display a message when there are no matches.</p></section>
+<section><h2>Pseudocode</h2><ol>
+<li>When the page opens, find the form, filter, totals, transaction list, and status message. Load saved entries from browser storage. If there are no saved entries or the saved data cannot be read, start with an empty list.</li>
+<li>Add up the income and expenses separately. Subtract expenses from income to find the balance. Format each total as dollars and update the summary.</li>
+<li>When the student submits the form, check for a description, a valid type and category, and a positive amount with no more than two decimal places. If a field is invalid, show an error and keep the entered values so the student can correct them.</li>
+<li>If the form is valid, convert the amount to cents, give the transaction a unique ID, and add it to the array. Save the updated array to browser storage, refresh the summary and list, and clear the form. If storage is unavailable, keep the entries for the current session and show a message.</li>
+<li>When the student changes the filter, show all entries or only the selected type. Show a message if there are no matches. Keep the summary based on the full transaction array.</li>
+<li>When the student selects Delete, remove the transaction with that ID, save the updated array, and refresh the list and totals.</li>
+</ol></section>
+<section><h2>Wireframes</h2><p>The tracker will have one page. On phones, the summary, form, and list stack vertically. On larger screens, the summary cards sit in one row and the form and list sit side by side.</p><div class="wireframes">
+<figure><figcaption>Mobile</figcaption><img src="images/mobile-wireframe.svg" width="300" height="660" alt="Mobile layout with header, directions, illustration, stacked totals, transaction form, and filtered list in one column"></figure>
+<figure><figcaption>Desktop</figcaption><img src="images/desktop-wireframe.svg" width="760" height="410" alt="Desktop layout with header, directions, illustration, and three totals above the form on the left and filtered list on the right"></figure>
+</div></section>
+<section><h2>Build and testing plan</h2><p>Build the app with semantic HTML, mobile-first CSS, labeled inputs, visible keyboard focus, and a lightweight budget illustration. Host it on GitHub Pages. Validate HTML and CSS, test adding, filtering, deleting, and reloading entries at both screen sizes, and aim for at least 90 Performance and 96 Accessibility in Lighthouse. If using PageSpeed Insights for performance, aim for at least 95.</p></section>
+</main>
+</body>
+</html>
